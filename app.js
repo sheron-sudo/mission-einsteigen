@@ -532,17 +532,53 @@
 
   function updateStartNote() {
     const missing = CLIPS.filter((c) => !state.sources[c.key] || !state.sources[c.key].url);
-    const note = byId('startNote');
-    const start = byId('btnStart');
-    if (!missing.length) {
-      note.textContent = 'Alle Clips geladen — bereit.';
-      start.disabled = false;
-      start.style.opacity = '';
-    } else {
-      note.textContent = 'Es fehlen noch: ' + missing.map((c) => c.num + ' · ' + c.label).join(', ');
-      start.disabled = true;
-      start.style.opacity = '.45';
-    }
+    const note = byId('menuNote');
+    note.textContent = missing.length
+      ? 'Es fehlen noch: ' + missing.map((c) => c.num + ' · ' + c.label).join(', ')
+      : '';
+  }
+
+  /* Startmenü: das Screenshot-Bild wird wie im Launcher formatfüllend gelegt,
+     der PLAY-Knopf sitzt exakt auf dem gedruckten Knopf im Bild. */
+  const IMG_W = 1288;
+  const IMG_H = 600;
+  const PLAY_RECT = { x: 315, y: 346, w: 270, h: 68 };
+  const MENU_FOCUS_X = 0.31;
+
+  function layoutMenu() {
+    const stage = byId('stage');
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    const scale = Math.max(vw / IMG_W, vh / IMG_H);
+    const w = IMG_W * scale;
+    const h = IMG_H * scale;
+    const left = -(w - vw) * MENU_FOCUS_X;
+    const top = (vh - h) / 2;
+
+    const layer = byId('menuLayer');
+    layer.style.width = w + 'px';
+    layer.style.height = h + 'px';
+    layer.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+
+    const b = byId('btnPlay');
+    b.style.left = PLAY_RECT.x * scale + 'px';
+    b.style.top = PLAY_RECT.y * scale + 'px';
+    b.style.width = PLAY_RECT.w * scale + 'px';
+    b.style.height = PLAY_RECT.h * scale + 'px';
+    b.style.fontSize = Math.round(30 * scale) + 'px';
+    b.style.borderRadius = Math.max(2, 3 * scale) + 'px';
+
+    const foot = byId('menuFoot');
+    foot.style.fontSize = Math.round(13 * scale) + 'px';
+  }
+
+  function toggleSound() {
+    state.muted = !state.muted;
+    vids.a.muted = state.muted;
+    vids.b.muted = state.muted;
+    byId('btnSound').textContent = state.muted ? 'Ton aus' : 'Ton an';
+    byId('btnSound').classList.toggle('on', !state.muted);
+    byId('menuSound').textContent = state.muted ? 'Ton an' : 'Ton aus';
   }
 
   function openDrawer() { byId('drawer').classList.add('open'); }
@@ -603,12 +639,14 @@
       v.addEventListener('error', () => onError(v));
     });
 
-    byId('btnStart').addEventListener('click', startRun);
-    byId('btnStartWheel').addEventListener('click', () => {
+    byId('btnPlay').addEventListener('click', startRun);
+    byId('menuWheel').addEventListener('click', () => {
       byId('startScreen').classList.add('gone');
       openWheel();
       commitSel(0);
     });
+    byId('menuFiles').addEventListener('click', openDrawer);
+    byId('menuSound').addEventListener('click', toggleSound);
     byId('btnAgain').addEventListener('click', resetRun);
     byId('prompt').addEventListener('click', pressF);
     byId('btnWheel').addEventListener('click', () => {
@@ -619,13 +657,7 @@
     });
     byId('btnCloseDrawer').addEventListener('click', closeDrawer);
 
-    byId('btnSound').addEventListener('click', () => {
-      state.muted = !state.muted;
-      vids.a.muted = state.muted;
-      vids.b.muted = state.muted;
-      byId('btnSound').textContent = state.muted ? 'Ton aus' : 'Ton an';
-      byId('btnSound').classList.toggle('on', !state.muted);
-    });
+    byId('btnSound').addEventListener('click', toggleSound);
 
     byId('btnFull').addEventListener('click', () => {
       const d = document;
@@ -677,6 +709,11 @@
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       const k = e.key.toLowerCase();
 
+      if (state.phase === 'boot' && (k === 'enter' || k === ' ')) {
+        e.preventDefault();
+        startRun();
+        return;
+      }
       if (k === 'q') {
         e.preventDefault();
         if (e.repeat) return;
@@ -710,6 +747,10 @@
     await resolveSources();
     await resolveImages();
     Object.keys(state.images).forEach((i) => applyImage(Number(i), state.images[i]));
+
+    layoutMenu();
+    window.addEventListener('resize', layoutMenu);
+    window.addEventListener('orientationchange', layoutMenu);
 
     commitSel(0);
     refreshRows();

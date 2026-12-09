@@ -54,17 +54,19 @@
     <div id="cursorDot"></div>
   </div>
 
-  <!-- Start -->
+  <!-- Startmenü im Stil des GTA-Launchers -->
   <div id="startScreen">
-    <div class="startInner">
-      <div class="kicker">Interaktives Video</div>
-      <h1>Mission: Einsteigen</h1>
-      <p class="lead">Lauf zum Auto, warte am Wagen und drücke <b>F</b>, um einzusteigen — wie im Spiel.</p>
-      <div class="startBtns">
-        <button id="btnStart" class="btn primary">Starten</button>
-        <button id="btnStartWheel" class="btn">Nur Waffenrad</button>
+    <div id="menuLayer">
+      <img id="menuBg" src="menu.jpg" alt="" draggable="false">
+      <button id="btnPlay" class="playBtn" type="button">PLAY</button>
+      <div id="menuFoot">
+        <button id="menuWheel" class="mLink" type="button">Waffenrad</button>
+        <span class="dot">·</span>
+        <button id="menuFiles" class="mLink" type="button">Dateien einfügen</button>
+        <span class="dot">·</span>
+        <button id="menuSound" class="mLink" type="button">Ton an</button>
       </div>
-      <div class="startNote" id="startNote">Clips werden geladen …</div>
+      <div id="menuNote"></div>
     </div>
   </div>
 

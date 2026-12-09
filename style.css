@@ -169,41 +169,57 @@ kbd{
 }
 #wheel.open #cursorDot{opacity:1}
 
-/* ---------- Start ---------- */
+/* ---------- Startmenü (GTA-Launcher-Stil) ---------- */
 #startScreen{
-  position:absolute;inset:0;display:grid;place-items:center;padding:24px;
-  background:
-    radial-gradient(80% 60% at 50% 40%, rgba(28,34,48,.9), rgba(4,5,8,.96) 70%),
-    #040508;
-  transition:opacity .5s ease, visibility .5s;
-  z-index:40;
+  position:absolute;inset:0;z-index:40;overflow:hidden;background:#05070a;
+  transition:opacity .6s ease, visibility .6s;
 }
 #startScreen.gone{opacity:0;visibility:hidden}
-.startInner{max-width:560px;text-align:center}
-.kicker{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
-h1{
-  font-size:clamp(30px,6.4vw,54px);line-height:1.02;font-weight:700;
-  letter-spacing:.04em;margin:0 0 18px;text-transform:uppercase;
+#menuLayer{
+  position:absolute;left:0;top:0;transform-origin:0 0;
+  animation:menuIn 1.1s cubic-bezier(.2,.8,.2,1) both;
 }
-.lead{color:var(--dim);font-size:15px;line-height:1.7;margin:0 auto 32px;max-width:44ch}
-.lead b{color:var(--fg)}
-.startBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{
-  font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
-  padding:15px 26px;border-radius:999px;cursor:pointer;
-  background:rgba(255,255,255,.06);color:var(--fg);border:1px solid var(--line);
-  transition:background .18s,border-color .18s,transform .18s,color .18s;
+@keyframes menuIn{from{opacity:0;transform:scale(1.03)}to{opacity:1}}
+#menuBg{
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  display:block;user-select:none;-webkit-user-drag:none;
 }
-.btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:#fff;color:#0a0b0e;border-color:#fff;font-weight:600}
-.btn.primary:hover{background:#e9eef8}
-.btn.small{font-size:11px;padding:9px 16px;letter-spacing:.1em}
-.btn.ghost{background:transparent}
-.btn.danger{border-color:rgba(255,120,120,.35);color:#ffb4b4}
-.btn.danger:hover{background:rgba(255,120,120,.12)}
-.btn.wide{display:block;width:100%;text-align:center;margin-top:12px}
-.startNote{margin-top:26px;font-size:11px;letter-spacing:.12em;color:var(--dim);min-height:16px}
+.playBtn{
+  position:absolute;
+  font:800 30px/1 var(--font);letter-spacing:.01em;color:#0b0c0f;
+  background:#d8d9db;border:0;border-radius:3px;cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:0 6px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:background .15s ease, box-shadow .15s ease, transform .12s ease;
+  animation:playGlow 2.6s ease-in-out infinite;
+}
+@keyframes playGlow{
+  0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7)}
+  50%{box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 10px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.9)}
+}
+.playBtn:hover{background:#fff;transform:translateY(-1px)}
+.playBtn:active{transform:translateY(0) scale(.99)}
+.playBtn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+#menuFoot{
+  position:absolute;left:0;right:0;bottom:3.5%;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  pointer-events:auto;
+}
+.mLink{
+  font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.78);background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:8px 14px;cursor:pointer;backdrop-filter:blur(4px);
+  transition:background .16s,color .16s,border-color .16s;
+}
+.mLink:hover{background:#fff;color:#0a0b0e;border-color:#fff}
+#menuFoot .dot{color:rgba(255,255,255,.4);font-size:11px}
+#menuNote{
+  position:absolute;left:0;right:0;bottom:calc(3.5% - 26px);
+  text-align:center;font-size:11px;letter-spacing:.08em;
+  color:rgba(255,255,255,.6);pointer-events:none;
+}
 
 /* ---------- Drawer ---------- */
 #drawer{

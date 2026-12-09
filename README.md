@@ -11,6 +11,8 @@ Reines HTML/CSS/JavaScript, keine Fremdbibliotheken, kein Server, keine Kosten.
 
 **Online:** https://sheron-sudo.github.io/mission-einsteigen/
 
+Das Startmenü ist ein Bild (`menu.jpg`) mit einem echten PLAY-Knopf darüber — Bild austauschen, Knopf bleibt an derselben Stelle.
+
 ---
 
 ## Videos austauschen

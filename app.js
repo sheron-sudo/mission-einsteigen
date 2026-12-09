@@ -425,7 +425,7 @@
   function originLabel(src) {
     if (!src || !src.url) return { text: 'fehlt', cls: '' };
     if (src.origin === 'own') return { text: 'eigene Datei' + (src.name ? ' · ' + src.name : ''), cls: 'ok' };
-    return { text: 'aus assets/ · ' + (src.asset || ''), cls: 'ok' };
+    return { text: 'im Ordner · ' + (src.asset || ''), cls: 'ok' };
   }
 
   function buildRows() {

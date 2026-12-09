@@ -543,7 +543,7 @@
   const IMG_W = 1288;
   const IMG_H = 600;
   const PLAY_RECT = { x: 315, y: 346, w: 270, h: 68 };
-  const MENU_FOCUS_X = 0.31;
+  const MENU_FOCUS_X = 0.05;
 
   function layoutMenu() {
     const stage = byId('stage');

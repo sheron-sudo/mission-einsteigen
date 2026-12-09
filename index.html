@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mission: Einsteigen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- Videos (zwei Ebenen für nahtlose Übergänge) -->
+  <video id="clipA" class="clip" playsinline preload="auto" muted></video>
+  <video id="clipB" class="clip" playsinline preload="auto" muted></video>
+  <div id="shade"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="topbar">
+      <div id="mission">MISSION<br><b>Einsteigen</b></div>
+      <div id="tools">
+        <button id="btnWheel" class="chip">Waffenrad <kbd>Q</kbd></button>
+        <button id="btnSound" class="chip" title="Ton">Ton aus</button>
+        <button id="btnFull" class="chip" title="Vollbild">Vollbild</button>
+        <button id="btnSetup" class="chip" title="Dateien einfügen">Dateien</button>
+      </div>
+    </div>
+
+    <div id="prompt" class="hidden">
+      <div class="keycap">F</div>
+      <div class="ptext">Einsteigen</div>
+      <div class="phint">Tippen / klicken geht auch</div>
+    </div>
+
+    <div id="carHud" class="hidden">
+      <div class="carTitle">Im Auto</div>
+      <div class="carSub">Mission erfüllt</div>
+      <button id="btnAgain" class="chip big">Nochmal <kbd>R</kbd></button>
+    </div>
+
+    <div id="wpnHud" class="hidden"><span id="wpnName">Fäuste</span></div>
+  </div>
+
+  <!-- Waffenrad -->
+  <div id="wheel">
+    <div class="ring"></div>
+    <div class="ring inner"></div>
+    <div id="wheelSlots"></div>
+    <div id="wheelCenter">
+      <div id="wheelTitle">Fäuste</div>
+      <div class="wheelHint">Maus bewegen zum Wechseln</div>
+    </div>
+    <div id="cursorDot"></div>
+  </div>
+
+  <!-- Start -->
+  <div id="startScreen">
+    <div class="startInner">
+      <div class="kicker">Interaktives Video</div>
+      <h1>Mission: Einsteigen</h1>
+      <p class="lead">Lauf zum Auto, warte am Wagen und drücke <b>F</b>, um einzusteigen — wie im Spiel.</p>
+      <div class="startBtns">
+        <button id="btnStart" class="btn primary">Starten</button>
+        <button id="btnStartWheel" class="btn">Nur Waffenrad</button>
+      </div>
+      <div class="startNote" id="startNote">Clips werden geladen …</div>
+    </div>
+  </div>
+
+  <!-- Dateien-Drawer -->
+  <div id="drawer">
+    <div class="drawerHead">
+      <h2>Dateien einfügen</h2>
+      <button id="btnCloseDrawer" class="btn small">Fertig</button>
+    </div>
+    <p class="drawerHint">Der Reihe nach: 1 · 2 · 3. Die Reihenfolge ist fest, du wählst nur die Dateien. Alles wird lokal im Browser gespeichert (nichts wird hochgeladen).</p>
+
+    <div class="section">
+      <h3>Videos</h3>
+      <div id="clipRows"></div>
+      <label class="btn ghost wide">Alle drei auf einmal wählen (in Reihenfolge)
+        <input type="file" id="bulkClips" accept="video/*" multiple hidden>
+      </label>
+    </div>
+
+    <div class="section">
+      <h3>Waffenrad (Bilder)</h3>
+      <p class="drawerHint">Optional — ohne Bilder siehst du Platzhalter. Ein Bild pro Feld.</p>
+      <div id="wheelRows"></div>
+    </div>
+
+    <div class="section">
+      <button id="btnReset" class="btn danger wide">Alles zurücksetzen</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

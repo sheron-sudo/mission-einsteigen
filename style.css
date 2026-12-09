@@ -69,16 +69,30 @@ kbd{
 .keycap{
   width:64px;height:64px;border-radius:12px;display:grid;place-items:center;
   font-size:26px;font-weight:700;letter-spacing:.02em;
-  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.75);
-  box-shadow:0 0 28px rgba(255,255,255,.35), inset 0 0 22px rgba(255,255,255,.12);
+  color:#0a0b0d;
+  background:rgba(255,255,255,.94);border:2px solid #fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.25), 0 8px 26px rgba(0,0,0,.55);
   animation:pulse 1.8s ease-in-out infinite;
 }
 @keyframes pulse{
-  0%,100%{box-shadow:0 0 22px rgba(255,255,255,.22), inset 0 0 18px rgba(255,255,255,.08)}
-  50%{box-shadow:0 0 44px rgba(255,255,255,.55), inset 0 0 26px rgba(255,255,255,.16)}
+  0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.25), 0 8px 26px rgba(0,0,0,.5)}
+  50%{box-shadow:0 0 0 1px rgba(0,0,0,.25), 0 8px 30px rgba(0,0,0,.62), 0 0 0 6px rgba(255,255,255,.28)}
 }
-.ptext{font-size:13px;letter-spacing:.32em;text-transform:uppercase}
-.phint{font-size:11px;letter-spacing:.1em;color:var(--dim)}
+.ptext{
+  font-size:13px;letter-spacing:.32em;text-transform:uppercase;
+  color:#000;font-weight:600;
+  text-shadow:
+    2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff,
+    2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff,
+    0 0 4px #fff, 0 0 7px rgba(255,255,255,.9);
+}
+.phint{
+  font-size:11px;letter-spacing:.1em;color:#000;
+  text-shadow:
+    1.5px 0 0 #fff, -1.5px 0 0 #fff, 0 1.5px 0 #fff, 0 -1.5px 0 #fff,
+    1.5px 1.5px 0 #fff, -1.5px 1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px -1.5px 0 #fff,
+    0 0 3px #fff;
+}
 .hidden{display:none!important}
 
 /* Im Auto */

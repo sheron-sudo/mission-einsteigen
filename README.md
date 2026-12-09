@@ -5,7 +5,7 @@ Eine Webseite, die sich wie eine Spielszene verhält:
 1. Start → der **Hinlaufen**-Clip spielt.
 2. Danach beginnt nahtlos der **Warten**-Clip (Schleife, Charakter steht still) und es erscheint **„F drücken“**.
 3. **F** (oder Klick/Tipp auf den Hinweis) → der **Einsteigen**-Clip spielt, danach steht „Im Auto“.
-4. **Q** öffnet das **Waffenrad**: Je nach Mausposition leuchtet die Waffe in dieser Richtung auf — rechts, links, oben, unten und alle Zwischenrichtungen, weich und frei wechselbar.
+4. Nach dem Einsteigen öffnet **Tab** das **Waffenrad**: Je nach Mausposition leuchtet die Waffe in dieser Richtung auf — rechts, links, oben, unten und alle Zwischenrichtungen, weich und frei wechselbar.
 
 Reines HTML/CSS/JavaScript, keine Fremdbibliotheken, kein Server, keine Kosten.
 
@@ -42,7 +42,7 @@ Die Waffennamen stehen in `app.js` ganz oben in der Liste `WEAPONS`.
 ## Bedienung
 
 - **F** = einsteigen (am Anfang auch Klick/Tipp auf den Hinweis)
-- **Q** = Waffenrad auf/zu
+- **Tab** = Waffenrad (nur nach dem Einsteigen; offen, solange Tab gehalten wird — am Handy den Hinweis in der Ecke halten)
 - **Maus** = Richtung wählen · **Mausrad** oder **Pfeiltasten** = durchschalten
 - **R** = nochmal von vorne · **Esc** = schließen
 - **Vollbild** oben rechts für die Vorführung

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mission: Einsteigen</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -20,7 +20,6 @@
     <div id="topbar">
       <div id="mission">MISSION<br><b>Einsteigen</b></div>
       <div id="tools">
-        <button id="btnWheel" class="chip">Waffenrad <kbd>Q</kbd></button>
         <button id="btnSound" class="chip" title="Ton">Ton aus</button>
         <button id="btnFull" class="chip" title="Vollbild">Vollbild</button>
         <button id="btnSetup" class="chip" title="Dateien einfügen">Dateien</button>
@@ -40,6 +39,8 @@
     </div>
 
     <div id="wpnHud" class="hidden"><span id="wpnName">Fäuste</span></div>
+
+    <div id="wheelHint" class="hidden"><kbd>Tab</kbd><span>Waffenrad</span></div>
   </div>
 
   <!-- Waffenrad -->
@@ -60,8 +61,6 @@
       <img id="menuBg" src="menu.jpg" alt="" draggable="false">
       <button id="btnPlay" class="playBtn" type="button">PLAY</button>
       <div id="menuFoot">
-        <button id="menuWheel" class="mLink" type="button">Waffenrad</button>
-        <span class="dot">·</span>
         <button id="menuFiles" class="mLink" type="button">Dateien einfügen</button>
         <span class="dot">·</span>
         <button id="menuSound" class="mLink" type="button">Ton an</button>
@@ -100,6 +99,6 @@
   <div id="toast"></div>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

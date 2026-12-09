@@ -258,6 +258,7 @@
     }
     byId('startScreen').classList.add('gone');
     byId('carHud').classList.add('hidden');
+    byId('wheelHint').classList.add('hidden');
     closeWheel();
     state.phase = 'walk';
     showPrompt(false);
@@ -298,11 +299,14 @@
   function inCar() {
     state.phase = 'car';
     byId('carHud').classList.remove('hidden');
+    byId('wheelHint').classList.remove('hidden');
     showPrompt(false);
   }
 
   function resetRun() {
+    closeWheel();
     byId('carHud').classList.add('hidden');
+    byId('wheelHint').classList.add('hidden');
     showPrompt(false);
     state.phase = 'walk';
     showClip('walk', { loop: false, fade: 0.3 });
@@ -405,7 +409,9 @@
 
   function openWheel() {
     if (state.wheelOpen) return;
+    if (state.phase !== 'car') return;   // erst nach dem Einsteigen
     state.wheelOpen = true;
+    state.openCount = (state.openCount || 0) + 1;
     byId('wheel').classList.add('open');
     state.wheelSeen = true;
     if (state.selected < 0) commitSel(0); else commitSel(state.selected);
@@ -640,18 +646,18 @@
     });
 
     byId('btnPlay').addEventListener('click', startRun);
-    byId('menuWheel').addEventListener('click', () => {
-      byId('startScreen').classList.add('gone');
+
+    const hint = byId('wheelHint');
+    hint.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
       openWheel();
-      commitSel(0);
     });
+    window.addEventListener('pointerup', closeWheel);
+    window.addEventListener('pointercancel', closeWheel);
     byId('menuFiles').addEventListener('click', openDrawer);
     byId('menuSound').addEventListener('click', toggleSound);
     byId('btnAgain').addEventListener('click', resetRun);
     byId('prompt').addEventListener('click', pressF);
-    byId('btnWheel').addEventListener('click', () => {
-      if (state.wheelOpen) closeWheel(); else openWheel();
-    });
     byId('btnSetup').addEventListener('click', () => {
       byId('drawer').classList.contains('open') ? closeDrawer() : openDrawer();
     });
@@ -714,12 +720,10 @@
         startRun();
         return;
       }
-      if (k === 'q') {
+      if (k === 'tab') {
         e.preventDefault();
         if (e.repeat) return;
-        if (state.wheelOpen) { closeWheel(); return; }
         openWheel();
-        state.qDownAt = performance.now();
         return;
       }
       if (k === 'f') { e.preventDefault(); pressF(); return; }
@@ -730,9 +734,9 @@
     });
 
     window.addEventListener('keyup', (e) => {
-      if (e.key.toLowerCase() !== 'q') return;
-      // Kurz getippt: Rad bleibt offen (umschalten). Lange gehalten: loslassen schließt.
-      if (state.wheelOpen && state.qDownAt && performance.now() - state.qDownAt > 350) closeWheel();
+      if (e.key.toLowerCase() !== 'tab') return;
+      e.preventDefault();
+      closeWheel();
     });
   }
 
@@ -774,7 +778,7 @@
       d.textContent = 'phase=' + state.phase +
         '\nwheel=' + state.wheelOpen +
         '\nsel=' + state.selected + ' ' + (WEAPONS[state.selected] || '-') +
-        '\npend=' + state.pending +
+        '\npend=' + state.pending + '  opens=' + (state.openCount || 0) +
         '\nV=' + [vids.a, vids.b].map((v) => (v.dataset.url || '-').split('/').pop() + ':' + (v.paused ? 'p' : 'r') + ':' + v.currentTime.toFixed(1)).join(' | ');
     }, 200);
   }

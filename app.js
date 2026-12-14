@@ -271,8 +271,7 @@
       return;
     }
     byId('startScreen').classList.add('gone');
-    byId('carHud').classList.add('hidden');
-    byId('wheelHint').classList.add('hidden');
+    byId('wheelHint').classList.remove('hidden');
     closeWheel();
     state.phase = 'walk';
     showPrompt(false);
@@ -312,15 +311,13 @@
 
   function inCar() {
     state.phase = 'car';
-    byId('carHud').classList.remove('hidden');
     byId('wheelHint').classList.remove('hidden');
     showPrompt(false);
   }
 
   function resetRun() {
     closeWheel();
-    byId('carHud').classList.add('hidden');
-    byId('wheelHint').classList.add('hidden');
+    byId('wheelHint').classList.remove('hidden');
     showPrompt(false);
     state.phase = 'walk';
     showClip('walk', { loop: false, fade: 0.3 });
@@ -423,7 +420,7 @@
 
   function openWheel() {
     if (state.wheelOpen) return;
-    if (state.phase !== 'car') return;   // erst nach dem Einsteigen
+    if (state.phase === 'boot') return;   // nicht im Startmenü, sonst ab dem Hinlaufen
     state.wheelOpen = true;
     state.openCount = (state.openCount || 0) + 1;
     byId('wheel').classList.add('open');

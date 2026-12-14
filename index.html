@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mission: Einsteigen</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
     <div id="topbar">
       <div id="mission">MISSION<br><b>Einsteigen</b></div>
       <div id="tools">
+        <button id="btnAgain" class="chip" title="Nochmal von vorne">Nochmal <kbd>R</kbd></button>
         <button id="btnSound" class="chip" title="Ton">Ton aus</button>
         <button id="btnFull" class="chip" title="Vollbild">Vollbild</button>
         <button id="btnSetup" class="chip" title="Dateien einfügen">Dateien</button>
@@ -30,12 +31,6 @@
       <div class="keycap">F</div>
       <div class="ptext">Einsteigen</div>
       <div class="phint">Tippen / klicken geht auch</div>
-    </div>
-
-    <div id="carHud" class="hidden">
-      <div class="carTitle">Im Auto</div>
-      <div class="carSub">Mission erfüllt</div>
-      <button id="btnAgain" class="chip big">Nochmal <kbd>R</kbd></button>
     </div>
 
     <div id="wpnHud" class="hidden"><span id="wpnName">Fäuste</span></div>
@@ -99,6 +94,6 @@
   <div id="toast"></div>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@
     muted: true,
     wheelOpen: false,
     paused: false,
+    enterLoading: false,
     selected: -1,
     qDownAt: 0,
     pending: -1,
@@ -124,6 +125,39 @@
     });
   }
 
+  /* Große Clips liegen in Soße-Teilen im Ordner (03-enter.part1.mp4 …),
+     damit sie sich einzeln hochladen lassen. Hier werden sie wieder
+     zu einer Datei zusammengesetzt und dem Video übergeben. */
+  async function loadParts(base) {
+    const bufs = [];
+    for (let i = 1; i <= 20; i++) {
+      let r;
+      try { r = await fetch(base + i + '.mp4', { cache: 'force-cache' }); } catch (e) { return null; }
+      if (!r.ok) break;                     // ab dem ersten fehlenden Teil ist Schluss
+      try { bufs.push(await r.arrayBuffer()); } catch (e) { return null; }
+    }
+    if (!bufs.length) return null;
+    return { url: URL.createObjectURL(new Blob(bufs, { type: 'video/mp4' })), count: bufs.length };
+  }
+
+  // Große Clips in Teilen: erst starten, wenn der Ablauf beginnt – dann im
+  // Hintergrund weiterladen, während Hinlaufen und Warten laufen.
+  function ensureEnterParts() {
+    if (state.partReady && state.partReady.enter) return state.partReady.enter;
+    state.partReady = state.partReady || {};
+    const cur = state.sources.enter;
+    if (cur && cur.origin === 'own') return Promise.resolve(cur.url);
+    state.partReady.enter = loadParts('03-enter.part').then((res) => {
+      if (res && res.url) {
+        state.sources.enter = { url: res.url, origin: 'assets', asset: res.url, name: null, parts: res.count };
+        refreshRows();
+        return res.url;
+      }
+      return null;
+    }).catch(() => null);
+    return state.partReady.enter;
+  }
+
   async function resolveSources() {
     const out = {};
     for (const c of CLIPS) {
@@ -143,7 +177,9 @@
 
       out[c.key] = { url, origin, asset: url && origin === 'assets' ? url : c.asset, name: rec && rec.name ? rec.name : null };
     }
+
     state.sources = out;
+    state.partReady = {};
   }
 
   async function resolveImages() {
@@ -282,6 +318,7 @@
     state.phase = 'walk';
     showPrompt(false);
     showClip('walk', { loop: false, fade: 0.15 });
+    ensureEnterParts();
   }
 
   function goWait() {
@@ -307,8 +344,24 @@
     return null;
   }
 
-  function enterCar() {
+  async function enterCar() {
     if (state.phase !== 'wait') return;
+    if (state.enterLoading) return;
+
+    const own = state.sources.enter && state.sources.enter.origin === 'own';
+    if (!own && !(state.partReady && state.partReady.enter)) ensureEnterParts();
+
+    // Liegt der große Clip in Teilen vor, warten wir kurz darauf – auch wenn
+    // noch eine kleinere Ersatzdatei da ist, damit wirklich der volle Clip läuft.
+    if (!own && state.partReady && state.partReady.enter) {
+      state.enterLoading = true;
+      const hint = setTimeout(() => toast('Einsteigen wird geladen …'), 1200);
+      await Promise.race([state.partReady.enter, new Promise((r) => setTimeout(r, 8000))]);
+      clearTimeout(hint);
+      state.enterLoading = false;
+      if (state.phase !== 'wait') return;
+    }
+
     const src = state.sources.enter;
     if (!src || !src.url) { toast('Es fehlt noch der Clip „Einsteigen“.'); return; }
     state.phase = 'enter';

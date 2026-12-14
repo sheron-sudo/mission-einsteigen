@@ -3,7 +3,7 @@
 Eine Webseite, die sich wie eine Spielszene verhält:
 
 1. Start → der **Hinlaufen**-Clip spielt.
-2. Danach beginnt nahtlos der **Warten**-Clip (Schleife, Charakter steht still) und es erscheint **„F drücken“**.
+2. Danach beginnt nahtlos der **Warten**-Clip (Charakter steht still) und es erscheint **„F drücken“**. Der Clip läuft einmal komplett durch; wenn er zu Ende ist, startet er von vorne – so lange, bis **F** gedrückt wird.
 3. **F** (oder Klick/Tipp auf den Hinweis) → der **Einsteigen**-Clip spielt, danach steht „Im Auto“.
 4. Nach dem Einsteigen öffnet **Tab** das **Waffenrad**: Je nach Mausposition leuchtet die Waffe in dieser Richtung auf — rechts, links, oben, unten und alle Zwischenrichtungen, weich und frei wechselbar.
 
@@ -22,7 +22,7 @@ Die drei Clips liegen im Hauptordner des Repos und heißen genau:
 | Datei | Bedeutung |
 |---|---|
 | `01-walk.mp4`  | Hinlaufen |
-| `02-wait.mp4`  | Warten (läuft in Schleife) |
+| `02-wait.mp4`  | Warten (läuft einmal durch, startet am Ende neu, bis F gedrückt wird) |
 | `03-enter.mp4` | Einsteigen |
 
 Zum Austauschen auf GitHub **Add file → Upload files** und die neue Datei mit **demselben Namen** hochladen — sie ersetzt die alte. Nach etwa einer Minute ist die Seite aktualisiert.

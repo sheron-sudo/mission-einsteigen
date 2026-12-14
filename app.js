@@ -7,7 +7,7 @@
   /* ------------------------------------------------------------------ */
   const CLIPS = [
     { key: 'walk',  asset: 'assets/01-walk.mp4',  alt: '01-walk.mp4',  label: 'Hinlaufen',  num: 1 },
-    { key: 'wait',  asset: 'assets/02-wait.mp4',  alt: '02-wait.mp4',  label: 'Warten',     num: 2, hint: 'läuft in Schleife' },
+    { key: 'wait',  asset: 'assets/02-wait.mp4',  alt: '02-wait.mp4',  label: 'Warten',     num: 2, hint: 'läuft einmal durch, startet am Ende neu' },
     { key: 'enter', asset: 'assets/03-enter.mp4', alt: '03-enter.mp4', label: 'Einsteigen', num: 3 },
   ];
   const WEAPONS = [
@@ -231,7 +231,21 @@
   function onEnded(v) {
     if (v !== front()) return;
     if (state.phase === 'walk') { goWait(); return; }
+    if (state.phase === 'wait') { restartWait(v); return; }
     if (state.phase === 'enter') { inCar(); }
+  }
+
+  // Der Warte-Clip läuft einmal komplett durch. Erst wenn er zu Ende ist,
+  // startet er wieder von vorne – keine Endlos-Schleife im Video-Element.
+  // So kann er so lange dauern, wie er will, und wird bis F einfach neu gestartet.
+  function restartWait(v) {
+    if (state.phase !== 'wait') return;
+    try { v.currentTime = 0; } catch (e) { /* noch nicht bereit */ }
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {
+      // Manche Browser brauchen nach dem Ende einen neuen Ladevorgang
+      try { v.load(); v.play(); } catch (err) { /* egal */ }
+    });
   }
 
   function onError(v) {
@@ -268,7 +282,7 @@
   function goWait() {
     if (state.phase !== 'walk') return;
     state.phase = 'wait';
-    showClip('wait', { loop: true, fade: 0.4 });
+    showClip('wait', { loop: false, fade: 0.4 });
     showPrompt(true);
 
     // Einsteige-Clip im zweiten Element vorladen, damit F ohne Verzögerung geht

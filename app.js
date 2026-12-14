@@ -23,6 +23,7 @@
     images: {},                    // index -> objectURL
     muted: true,
     wheelOpen: false,
+    paused: false,
     selected: -1,
     qDownAt: 0,
     pending: -1,
@@ -155,7 +156,11 @@
       const asset = 'assets/wheel/' + (i + 1) + '.png';
       if (await probeImage(asset)) { state.images[i] = asset; continue; }
       const alt = 'wheel-' + (i + 1) + '.png';
-      if (await probeImage(alt)) state.images[i] = alt;
+      if (await probeImage(alt)) { state.images[i] = alt; continue; }
+      const jpgA = 'assets/wheel/' + (i + 1) + '.jpg';
+      if (await probeImage(jpgA)) { state.images[i] = jpgA; continue; }
+      const jpgB = 'wheel-' + (i + 1) + '.jpg';
+      if (await probeImage(jpgB)) state.images[i] = jpgB;
     }
   }
 
@@ -272,6 +277,7 @@
     }
     byId('startScreen').classList.add('gone');
     byId('wheelHint').classList.remove('hidden');
+    setPaused(false);
     closeWheel();
     state.phase = 'walk';
     showPrompt(false);
@@ -295,6 +301,7 @@
 
   function pressF() {
     if (state.wheelOpen) return null;
+    if (state.paused) { setPaused(false); return null; }
     if (state.phase === 'wait') return enterCar();
     if (state.phase === 'car') return resetRun();
     return null;
@@ -316,6 +323,7 @@
   }
 
   function resetRun() {
+    setPaused(false);
     closeWheel();
     byId('wheelHint').classList.remove('hidden');
     showPrompt(false);
@@ -489,6 +497,43 @@
     });
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Dateien für den Link herunterladen (feste Namen für GitHub)         */
+  /* ------------------------------------------------------------------ */
+  const CLIP_FILE = { walk: '01-walk.mp4', wait: '02-wait.mp4', enter: '03-enter.mp4' };
+
+  function downloadBlob(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  }
+
+  async function exportForLink() {
+    const files = [];
+    for (const c of CLIPS) {
+      const rec = await dbGet('clip:' + c.key);
+      if (rec && rec.blob) files.push({ blob: rec.blob, name: CLIP_FILE[c.key] });
+    }
+    for (let i = 0; i < N; i++) {
+      const rec = await dbGet('wheel:' + i);
+      if (rec && rec.blob) {
+        const jpg = /jpe?g/i.test((rec.type || '') + ' ' + (rec.name || ''));
+        files.push({ blob: rec.blob, name: 'wheel-' + (i + 1) + (jpg ? '.jpg' : '.png') });
+      }
+    }
+    if (!files.length) { toast('Du hast noch keine eigenen Dateien eingefügt.'); return; }
+    toast(files.length + (files.length === 1 ? ' Datei wird heruntergeladen …' : ' Dateien werden heruntergeladen …'));
+    for (const f of files) {
+      downloadBlob(f.blob, f.name);
+      await sleep(450);
+    }
+    setTimeout(() => toast('Fertig — diese Dateien im GitHub-Ordner der Seite hochladen.'), files.length * 450 + 700);
+  }
+
   function refreshRows() {
     CLIPS.forEach((c) => {
       const row = document.querySelector('.row[data-key="' + c.key + '"]');
@@ -589,6 +634,31 @@
     foot.style.fontSize = Math.round(13 * scale) + 'px';
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Pause                                                               */
+  /* ------------------------------------------------------------------ */
+  const PAUSABLE = ['walk', 'wait', 'enter'];
+
+  function setPaused(on) {
+    if (!PAUSABLE.includes(state.phase)) return;
+    if (on === state.paused) return;
+    state.paused = on;
+    const v = front();
+    if (on) {
+      try { v.pause(); } catch (e) { /* egal */ }
+    } else {
+      const p = v.play();
+      if (p && p.catch) p.catch(() => { /* egal */ });
+    }
+    byId('pauseBadge').classList.toggle('hidden', !on);
+    byId('btnPause').classList.toggle('on', on);
+    byId('btnPause').innerHTML = on ? 'Weiter <kbd>Leer</kbd>' : 'Pause <kbd>Leer</kbd>';
+  }
+
+  function togglePause() {
+    setPaused(!state.paused);
+  }
+
   function toggleSound() {
     state.muted = !state.muted;
     vids.a.muted = state.muted;
@@ -674,6 +744,8 @@
     });
     byId('btnCloseDrawer').addEventListener('click', closeDrawer);
 
+    byId('btnPause').addEventListener('click', togglePause);
+    byId('btnExport').addEventListener('click', exportForLink);
     byId('btnSound').addEventListener('click', toggleSound);
 
     byId('btnFull').addEventListener('click', () => {
@@ -737,6 +809,7 @@
         openWheel();
         return;
       }
+      if (k === ' ' || k === 'spacebar' || e.code === 'Space') { e.preventDefault(); togglePause(); return; }
       if (k === 'f') { e.preventDefault(); pressF(); return; }
       if (k === 'r') { e.preventDefault(); if (state.phase !== 'boot') resetRun(); return; }
       if (k === 'escape') { closeWheel(); closeDrawer(); return; }

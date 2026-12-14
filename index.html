@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mission: Einsteigen</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
     <div id="topbar">
       <div id="mission">MISSION<br><b>Einsteigen</b></div>
       <div id="tools">
+        <button id="btnPause" class="chip" title="Pause">Pause <kbd>Leer</kbd></button>
         <button id="btnAgain" class="chip" title="Nochmal von vorne">Nochmal <kbd>R</kbd></button>
         <button id="btnSound" class="chip" title="Ton">Ton aus</button>
         <button id="btnFull" class="chip" title="Vollbild">Vollbild</button>
@@ -32,6 +33,8 @@
       <div class="ptext">Einsteigen</div>
       <div class="phint">Tippen / klicken geht auch</div>
     </div>
+
+    <div id="pauseBadge" class="hidden"><span></span>Pause</div>
 
     <div id="wpnHud" class="hidden"><span id="wpnName">Fäuste</span></div>
 
@@ -87,6 +90,12 @@
     </div>
 
     <div class="section">
+      <h3>Für den Link veröffentlichen</h3>
+      <p class="drawerHint">Was du hier einfügst, liegt nur in diesem Browser. Damit deine Videos und Bilder bei <b>allen</b> mit dem Link laufen, lade sie in die Seite hoch: Klick auf den Knopf — du bekommst deine Dateien mit den richtigen Namen (01-walk.mp4, 02-wait.mp4, 03-enter.mp4, wheel-1.png …). Danach im GitHub-Ordner der Seite „Add file → Upload files" und diese Dateien hineinziehen (gleiche Namen ersetzen die alten).</p>
+      <button id="btnExport" class="btn wide">Meine Dateien mit den richtigen Namen holen</button>
+    </div>
+
+    <div class="section">
       <button id="btnReset" class="btn danger wide">Alles zurücksetzen</button>
     </div>
   </div>
@@ -94,6 +103,6 @@
   <div id="toast"></div>
 </div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

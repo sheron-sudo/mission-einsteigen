@@ -31,6 +31,16 @@ Format: **MP4 mit H.264**, quer, 16:9. Kurz halten (5–10 s pro Clip), dann lä
 
 Alternativ kannst du Clips direkt in der App einfügen (*Dateien* oben rechts): sie bleiben dann nur in deinem Browser gespeichert und sind nur für dich sichtbar. Für den Link, den du verschickst, zählen die Dateien im Repo.
 
+## Eingefügte Dateien fest in die Seite legen
+
+Was du in der App einfügst, liegt nur in deinem Browser. Damit deine Videos bei **allen mit dem Link** laufen:
+
+1. **Dateien** öffnen und unten auf **„Meine Dateien mit den richtigen Namen holen"** klicken — du bekommst deine Clips als `01-walk.mp4`, `02-wait.mp4`, `03-enter.mp4` und deine Radbilder als `wheel-1.png` … `wheel-8.png` (mehrere Downloads einmal erlauben).
+2. Diese Dateien auf GitHub in den Hauptordner legen: **Add file → Upload files**, hineinziehen, **Commit changes**. Gleiche Namen ersetzen die alten.
+3. Nach ein bis zwei Minuten die Seite neu laden (Strg+F5) — fertig, ab jetzt hat jeder mit dem Link deine Videos und Bilder.
+
+Statt Schritt 2 kannst du die Dateien auch mir schicken, dann lade ich sie hoch.
+
 ## Waffenrad-Bilder
 
 Acht Felder, im Uhrzeigersinn ab oben: Fäuste, Messer, Pistole, SMG, Schrotflinte, Karabiner, Sniper, RPG.
@@ -44,6 +54,7 @@ Die Waffennamen stehen in `app.js` ganz oben in der Liste `WEAPONS`.
 - **F** = einsteigen (am Anfang auch Klick/Tipp auf den Hinweis)
 - **Tab** = Waffenrad (ab dem Start des Ablaufs, also schon vor dem Einsteigen; offen, solange Tab gehalten wird — am Handy den Hinweis in der Ecke halten)
 - **Maus** = Richtung wählen · **Mausrad** oder **Pfeiltasten** = durchschalten
+- **Leertaste** oder der Knopf **Pause** oben rechts = anhalten und weiterlaufen lassen (am Handy den Knopf antippen)
 - **R** = nochmal von vorne · **Esc** = schließen
 - **Vollbild** oben rechts für die Vorführung
 

@@ -95,6 +95,17 @@ kbd{
 }
 .hidden{display:none!important}
 
+/* Pause-Anzeige */
+#pauseBadge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:12px;
+  padding:10px 20px;border-radius:999px;
+  background:rgba(6,8,12,.6);border:1px solid var(--line);
+  font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#fff;
+  pointer-events:none;backdrop-filter:blur(6px);
+}
+#pauseBadge span{width:4px;height:14px;background:currentColor;box-shadow:9px 0 0 currentColor;display:block}
+
 /* aktuelle Waffe */
 #wpnHud{
   position:absolute;right:22px;bottom:22px;font-size:12px;letter-spacing:.22em;
